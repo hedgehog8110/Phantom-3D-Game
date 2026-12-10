@@ -3,18 +3,20 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_p3a75"]
 size = Vector3(92.6875, 1, 119.64258)
 
-[sub_resource type="Gradient" id="Gradient_spmh5"]
+[sub_resource type="Gradient" id="Gradient_wm4b4"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_trn2v"]
-gradient = SubResource("Gradient_spmh5")
+gradient = SubResource("Gradient_wm4b4")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lgr22"]
 render_priority = 45
-albedo_color = Color(1, 0, 1, 1)
-rim_enabled = true
+albedo_color = Color(1, 0, 0.016666412, 1)
+emission_enabled = true
+emission = Color(0.48, 0.48, 0.48, 1)
 rim_tint = 1.0
 rim_texture = SubResource("GradientTexture1D_trn2v")
+subsurf_scatter_enabled = true
 stencil_flags = 2
 stencil_color = Color(0, 0, 1, 1)
 stencil_outline_thickness = 0.239
@@ -31,5 +33,5 @@ size = Vector3(0.9941406, 1, 1.2926025)
 shape = SubResource("BoxShape3D_p3a75")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=990735627]
-transform = Transform3D(17.718767, 0, 0, 0, 1.6791236, 0, 0, 0, 16.791237, 0.051910453, 0, 0.16910124)
+transform = Transform3D(93.072914, 0, 0, 0, 1.6791236, 0, 0, 0, 93.03172, 0.051910453, -0.40859193, 0.16910124)
 mesh = SubResource("BoxMesh_r0du0")
