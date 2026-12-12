@@ -1,20 +1,25 @@
 extends CharacterBody3D
 
+
 var gravity = 15
-var speed = 25
+var speed = 10
 var jump_height = 550
 var friction = 0.9
-var acceleration = 68
-var air_control = 5.8
+var acceleration = 1000
+var air_control = 100
 @export var sensitivity = 0.5
-@export var min_angle = -80
-@export var max_angle = 90
+@export var min_angle : int = -80
+@export var max_angle : int = 90
 @onready var head = $Head
-@onready var hand_anims = $AnimationPlayer
+@onready var player_anims = $AnimationPlayer
+@onready var camera_pos = $Head/Camera3D
 var look_rot : Vector2
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 var walking = false
+var sword_use_time = 0
+var sword_stashed = false
+var sword_cooldown = 200
 
 
 func ready() -> void:
@@ -22,6 +27,9 @@ func ready() -> void:
 	
 
 func _physics_process(delta: float) -> void:
+	Global.player_vel_x = velocity.x
+	Global.player_vel_z = velocity.z
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity.y -= gravity * delta 
@@ -41,10 +49,20 @@ func _physics_process(delta: float) -> void:
 		horizontal_vel = horizontal_vel.move_toward(target_vel, acceleration * delta)
 		velocity.x = horizontal_vel.x
 		velocity.z = horizontal_vel.z
-		if direction:
-			hand_anims.play("Hand")
-		else:
-			hand_anims.pause()
+		if velocity.x > abs(0.5) or velocity.z > abs(0.5):
+			#player_anims.play("Walk_camera")
+			camera_pos = sin(delta)
+
+	if Input.is_action_just_pressed("left_click") && Input.mouse_mode == Input.MOUSE_MODE_CAPTURED && sword_cooldown > 220:
+		
+		player_anims.stop()
+		player_anims.play("Sword attack")
+		sword_use_time = 0
+		sword_stashed = false
+		sword_cooldown = 0
+	if sword_use_time > 400 && not sword_stashed:
+		player_anims.play("Stash sword")
+		sword_stashed = true
 		
 	else:
 		if direction:
@@ -72,6 +90,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	sword_use_time += 1
+	sword_cooldown += 1
 	#if walking == true:
 		#hand1_anims.play("Hand1")
 		#hand2_anims.play("Hand2")
@@ -80,13 +100,15 @@ func _process(delta: float) -> void:
 		#hand2_anims.play("RESET")
 		
 	if Input.is_action_pressed("Sprint"):
-		speed = 40
+		speed = 20
 	else:
-		speed = 25
+		speed = 10
 	if Input.is_action_just_pressed("esc"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if Input.is_action_just_pressed("left_click"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
 		
 
 func _input(event):

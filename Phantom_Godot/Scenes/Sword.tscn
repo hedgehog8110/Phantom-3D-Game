@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://btvtmceqy0sud"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ly3xq"]
+size = Vector3(0.782959, 4.9151917, 0.375)
+
+[sub_resource type="BoxMesh" id="BoxMesh_usod4"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_o87it"]
+frequency = 0.011
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ga30w"]
+noise = SubResource("FastNoiseLite_o87it")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p3a75"]
+render_priority = -128
+albedo_color = Color(0, 10.933188, 15.299359, 1)
+metallic = 1.0
+metallic_specular = 1.0
+emission_enabled = true
+emission_energy_multiplier = 26.9
+emission_operator = 1
+clearcoat_roughness = 0.94
+clearcoat_texture = SubResource("NoiseTexture2D_ga30w")
+stencil_flags = 2
+stencil_outline_thickness = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_o87it"]
+material = SubResource("StandardMaterial3D_p3a75")
+radial_segments = 4
+
+[sub_resource type="Animation" id="Animation_snjwx"]
+resource_name = "Slash"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_reexh"]
+_data = {
+&"Slash": SubResource("Animation_snjwx")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_024fo"]
+albedo_color = Color(0, 0.2666664, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_suca6"]
+material = SubResource("StandardMaterial3D_024fo")
+
+[node name="Sword" type="Node3D" unique_id=1054380355]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1672282767]
+transform = Transform3D(1, 0, 0, 0, 0.96592706, 0.2588193, 0, -0.2588193, 0.96592706, 0.1429913, 0.93674004, 0.1395056)
+shape = SubResource("BoxShape3D_ly3xq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1005602376]
+transform = Transform3D(-1.7108244e-08, 0.42953894, 0, 0.1012995, 4.8595257e-09, -0.13574626, 0.3780549, 1.8135987e-08, 0.036373094, 0.12847322, -0.7503298, 0.6263054)
+mesh = SubResource("BoxMesh_usod4")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=803684295]
+transform = Transform3D(-2.6602787e-09, 0.14647953, 0, -0.015751759, -1.6571741e-09, -5.678642, -0.058786362, -6.1846555e-09, 1.521588, 0.14064014, 0.9189748, 0.17901652)
+mesh = SubResource("CylinderMesh_o87it")
+metadata/_edit_group_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=287470096]
+libraries/ = SubResource("AnimationLibrary_reexh")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=341897059]
+transform = Transform3D(1, 0, 0, 0, 1.0000002, 0, 0, 0, 1.0000002, 0, 0, 0)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=77398629]
+transform = Transform3D(1, 0, 0, 0, 0.9659267, 0.25881922, 0, -0.25881922, 0.9659267, 0.1429913, 1.4315146, 0.02664569)
+shape = SubResource("BoxShape3D_ly3xq")
+
+[node name="Hand 2" type="MeshInstance3D" parent="." unique_id=479032748]
+transform = Transform3D(0.12152631, -0.1500739, -0.16653581, 0.17676479, -0.052360144, 0.1761753, -0.13787888, -0.19940248, 0.07907711, 0.13528943, -0.81320864, 0.7832093)
+mesh = SubResource("SphereMesh_suca6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=657125539]
+transform = Transform3D(1, 0, 0, 0, 0.9659268, 0.25881925, 0, -0.25881925, 0.9659268, 0.1429913, 0.9416684, 0.15789963)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=810346994]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, -7.1054274e-15, 0, 7.1054274e-15, 0.9999999, 0, 0.5817565, -2.9802322e-08)
+shape = SubResource("BoxShape3D_ly3xq")

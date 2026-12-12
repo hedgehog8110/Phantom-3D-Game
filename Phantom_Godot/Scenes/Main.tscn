@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://bxk0vya8aejmy"]
 
 [ext_resource type="PackedScene" uid="uid://bo77cvo8cpn0l" path="res://Scenes/Player.tscn" id="1_glv2v"]
-[ext_resource type="PackedScene" uid="uid://bia0o7lbp2msg" path="res://Floor.tscn" id="2_uu6xs"]
-[ext_resource type="Script" uid="uid://crh58h0658b14" path="res://Scenes/planet_spin.gd" id="3_kln2b"]
+[ext_resource type="PackedScene" uid="uid://bia0o7lbp2msg" path="res://Scenes/Floor.tscn" id="2_uu6xs"]
+[ext_resource type="Script" uid="uid://crh58h0658b14" path="res://Scripts/planet_spin.gd" id="3_kln2b"]
+[ext_resource type="PackedScene" uid="uid://ckjbwhcbxt353" path="res://Test dummy.tscn" id="4_rgh2o"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kpbrg"]
 transparency = 1
@@ -81,19 +82,21 @@ point_count = 3
 [node name="Node3D" type="Node3D" unique_id=887584688]
 
 [node name="CharacterBody3D" parent="." unique_id=937540552 instance=ExtResource("1_glv2v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8528757, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4740286, 0)
 
 [node name="Node3D" parent="." unique_id=1017502865 instance=ExtResource("2_uu6xs")]
 transform = Transform3D(1, 0, 0, 0, 0.69039047, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=825563453]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.0967326, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 44.1761, 0)
 visible = false
-light_energy = 14.59
+light_energy = 100.0
 light_indirect_energy = 16.0
+light_size = 1.0
 shadow_enabled = true
-omni_range = 4187.01
-omni_attenuation = -10.0
+shadow_blur = 0.01
+omni_range = 4182.84
+omni_attenuation = 1.446
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1935226361]
 transform = Transform3D(1500, 0, 0, 0, 1500, 0, 0, 0, 1500, 0, 0, 0)
@@ -184,3 +187,12 @@ initial_velocity_max = 0.1
 scale_amount_min = 4.01
 scale_amount_max = 15.0
 hue_variation_curve = SubResource("Curve_uu6xs")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=933867421]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 44.1761, 0)
+spot_range = 4096.0
+spot_attenuation = -0.06
+spot_angle = 65.91
+
+[node name="Dummy" parent="." unique_id=1343141228 instance=ExtResource("4_rgh2o")]
+transform = Transform3D(1.29, 0, 0, 0, 1.29, 0, 0, 0, 1.29, 0, 2.7523017, 5.0103908)

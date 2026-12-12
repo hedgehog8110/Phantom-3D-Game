@@ -1,6 +1,8 @@
 extends Node
 
 var is_colliding
+var player_vel_x
+var player_vel_z
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.

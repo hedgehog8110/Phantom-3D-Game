@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bia0o7lbp2msg"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ly3xq"]
+
+[sub_resource type="Gradient" id="Gradient_au6g3"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_aa50f"]
+frequency = 0.0179
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4xl7o"]
+noise = SubResource("FastNoiseLite_aa50f")
+color_ramp = SubResource("Gradient_au6g3")
+in_3d_space = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4emsy"]
+roughness_texture = SubResource("NoiseTexture2D_4xl7o")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_4emsy"]
+data = PackedVector3Array(-49.388794, -0.5, 75.05957, -49.388794, -0.5, -75.05957, -49.388794, 0.5, -75.05957, 49.388794, -0.5, -75.05957, -49.388794, -0.5, -75.05957, -49.388794, -0.5, 75.05957, -49.388794, 0.5, -75.05957, -49.388794, -0.5, -75.05957, 49.388794, -0.5, -75.05957, -49.388794, 0.5, -75.05957, -49.388794, 0.5, 75.05957, -49.388794, -0.5, 75.05957, -49.388794, -0.5, 75.05957, -49.388794, 0.5, 75.05957, 49.388794, 0.5, 75.05957, 49.388794, 0.5, 75.05957, -49.388794, 0.5, 75.05957, -49.388794, 0.5, -75.05957, -49.388794, -0.5, 75.05957, 49.388794, -0.5, 75.05957, 49.388794, -0.5, -75.05957, 49.388794, 0.5, 75.05957, 49.388794, -0.5, 75.05957, -49.388794, -0.5, 75.05957, 49.388794, -0.5, -75.05957, 49.388794, -0.5, 75.05957, 49.388794, 0.5, 75.05957, 49.388794, -0.5, -75.05957, 49.388794, 0.5, -75.05957, -49.388794, 0.5, -75.05957, -49.388794, 0.5, -75.05957, 49.388794, 0.5, -75.05957, 49.388794, 0.5, 75.05957, 49.388794, 0.5, 75.05957, 49.388794, 0.5, -75.05957, 49.388794, -0.5, -75.05957)
+
+[node name="Node3D" type="Node3D" unique_id=1017502865]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2143924563]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=625688576]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 4.289735, -59.90174)
+shape = SubResource("WorldBoundaryShape3D_ly3xq")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D" unique_id=358490874]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, -46.24725, 8.328142, -0.5676365)
+shape = SubResource("WorldBoundaryShape3D_ly3xq")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D" unique_id=36846117]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 1.0510406, -2.1602325, 60.193268)
+shape = SubResource("WorldBoundaryShape3D_ly3xq")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="StaticBody3D" unique_id=623539824]
+transform = Transform3D(1.3113416e-07, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, 1.3113416e-07, -5.7320566e-15, 45.759865, -4.77306, 0.6271515)
+shape = SubResource("WorldBoundaryShape3D_ly3xq")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D" unique_id=1498448495]
+use_collision = true
+size = Vector3(98.77759, 1, 150.11914)
+material = SubResource("StandardMaterial3D_4emsy")
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1061465755]
+shape = SubResource("ConcavePolygonShape3D_4emsy")
