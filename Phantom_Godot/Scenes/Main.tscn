@@ -195,4 +195,4 @@ spot_attenuation = -0.06
 spot_angle = 65.91
 
 [node name="Dummy" parent="." unique_id=1343141228 instance=ExtResource("4_rgh2o")]
-transform = Transform3D(1.29, 0, 0, 0, 1.29, 0, 0, 0, 1.29, 0, 2.7523017, 5.0103908)
+transform = Transform3D(1.29, 0, 0, 0, 1.29, 0, 0, 0, 1.29, 0, 3.7006407, 5.0103908)

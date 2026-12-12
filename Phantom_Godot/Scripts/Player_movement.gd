@@ -55,14 +55,15 @@ func _physics_process(delta: float) -> void:
 			camera_pos = sin(delta)
 
 	if Input.is_action_just_pressed("left_click") && Input.mouse_mode == Input.MOUSE_MODE_CAPTURED && sword_cooldown > 230:
-		
 		player_anims.stop()
 		player_anims.play("Sword attack")
 		sword_use_time = 0
 		sword_stashed = false
 		sword_cooldown = 0
+		
 	if sword_buffer == false && Input.is_action_just_pressed("left_click") && Input.mouse_mode == Input.MOUSE_MODE_CAPTURED && sword_cooldown < 230 && sword_cooldown > 140:
 		sword_buffer = true
+		
 	if sword_buffer && sword_cooldown > 230:
 		player_anims.stop()
 		player_anims.play("Sword attack")
@@ -71,7 +72,7 @@ func _physics_process(delta: float) -> void:
 		sword_cooldown = 0
 		sword_buffer = false
 	
-	if sword_use_time > 400 && not sword_stashed:
+	if sword_use_time > 300 && not sword_stashed:
 		player_anims.play("Stash sword")
 		sword_stashed = true
 	
@@ -96,14 +97,16 @@ func _physics_process(delta: float) -> void:
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		head.rotation_degrees.x = look_rot.x
 		rotation_degrees.y = look_rot.y
+		Global.direction = direction
 	move_and_slide()
 	
 
 
 
 func _process(delta: float) -> void:
-	sword_use_time += 1
-	sword_cooldown += 1
+	#USE DELTA!!!!!
+	sword_use_time += delta * 145
+	sword_cooldown += delta * 145
 	#if walking == true:
 		#hand1_anims.play("Hand1")
 		#hand2_anims.play("Hand2")

@@ -1,26 +1,11 @@
 [gd_scene format=3 uid="uid://bo77cvo8cpn0l"]
 
 [ext_resource type="Script" uid="uid://bpa5e256xrwuh" path="res://Scripts/Player_movement.gd" id="1_kyqiw"]
+[ext_resource type="Script" uid="uid://epunrxwb0ooq" path="res://Scenes/camera_3d.gd" id="2_gntrk"]
 [ext_resource type="PackedScene" uid="uid://btvtmceqy0sud" path="res://Scenes/Sword.tscn" id="2_kyqiw"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kpbrg"]
 height = 4.5283203
-
-[sub_resource type="GDScript" id="GDScript_dewec"]
-script/source = "extends CollisionShape3D
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
-
-[sub_resource type="GDScript" id="GDScript_kyqiw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kyqiw"]
 albedo_color = Color(0, 0.2666664, 1, 1)
@@ -253,7 +238,6 @@ max_angle = 89
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=678618364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5253115, 0.6806729)
 shape = SubResource("CapsuleShape3D_kpbrg")
-script = SubResource("GDScript_dewec")
 
 [node name="Head" type="Node3D" parent="." unique_id=671708347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.227806, 0)
@@ -261,7 +245,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.227806, 0)
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1394525330]
 transform = Transform3D(1, -3.0832557e-06, 0.00036685445, -5.1394e-05, 0.98892665, 0.14840521, -0.00036324974, -0.14840521, 0.9889266, -0.0003748536, -0.011646986, 0.6816318)
 fov = 37.849285
-script = SubResource("GDScript_kyqiw")
+script = ExtResource("2_gntrk")
 
 [node name="Hand 1" type="MeshInstance3D" parent="Head" unique_id=7942298]
 transform = Transform3D(0.255, 0, 0, 0, 0.255, 0, 0, 0, 0.255, -0.525, -0.658, -1.246)
@@ -273,7 +257,7 @@ visible = false
 mesh = SubResource("SphereMesh_ly3xq")
 
 [node name="Sword" parent="Head" unique_id=1054380355 instance=ExtResource("2_kyqiw")]
-transform = Transform3D(0.99999994, 1.6233469e-07, 1.8450942e-07, -2.4572142e-07, 0.64782983, 0.76178676, 4.13371e-09, -0.7617857, 0.6478308, 0.48364168, -0.6391573, -2.0516787)
+transform = Transform3D(0.9999999, 1.6233469e-07, 1.8450939e-07, -2.4572142e-07, 0.64782983, 0.7617867, 4.13371e-09, -0.7617857, 0.64783067, 0.48364168, -0.6391573, -2.0516787)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=406385894]
 libraries/ = SubResource("AnimationLibrary_gntrk")
