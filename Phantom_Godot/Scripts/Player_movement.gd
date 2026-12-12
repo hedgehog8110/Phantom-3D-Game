@@ -20,6 +20,7 @@ var walking = false
 var sword_use_time = 0
 var sword_stashed = false
 var sword_cooldown = 200
+var sword_buffer = false
 
 
 func ready() -> void:
@@ -53,16 +54,27 @@ func _physics_process(delta: float) -> void:
 			#player_anims.play("Walk_camera")
 			camera_pos = sin(delta)
 
-	if Input.is_action_just_pressed("left_click") && Input.mouse_mode == Input.MOUSE_MODE_CAPTURED && sword_cooldown > 220:
+	if Input.is_action_just_pressed("left_click") && Input.mouse_mode == Input.MOUSE_MODE_CAPTURED && sword_cooldown > 230:
 		
 		player_anims.stop()
 		player_anims.play("Sword attack")
 		sword_use_time = 0
 		sword_stashed = false
 		sword_cooldown = 0
+	if sword_buffer == false && Input.is_action_just_pressed("left_click") && Input.mouse_mode == Input.MOUSE_MODE_CAPTURED && sword_cooldown < 230 && sword_cooldown > 140:
+		sword_buffer = true
+	if sword_buffer && sword_cooldown > 230:
+		player_anims.stop()
+		player_anims.play("Sword attack")
+		sword_use_time = 0
+		sword_stashed = false
+		sword_cooldown = 0
+		sword_buffer = false
+	
 	if sword_use_time > 400 && not sword_stashed:
 		player_anims.play("Stash sword")
 		sword_stashed = true
+	
 		
 	else:
 		if direction:
