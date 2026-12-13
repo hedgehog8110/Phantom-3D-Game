@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://bxk0vya8aejmy"]
+
+[ext_resource type="PackedScene" uid="uid://bo77cvo8cpn0l" path="res://Scenes/Player.tscn" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://bia0o7lbp2msg" path="res://Scenes/Floor.tscn" id="2_uu6xs"]
+[ext_resource type="Script" uid="uid://crh58h0658b14" path="res://Scripts/planet_spin.gd" id="3_kln2b"]
+[ext_resource type="PackedScene" uid="uid://ckjbwhcbxt353" path="res://Test dummy.tscn" id="4_rgh2o"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kpbrg"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="SphereMesh" id="SphereMesh_p3a75"]
+material = SubResource("StandardMaterial3D_kpbrg")
+
+[sub_resource type="Gradient" id="Gradient_fos0i"]
+offsets = PackedFloat32Array(0, 0.9940711)
+colors = PackedColorArray(0.6117647, 0.33333334, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cm0pq"]
+frequency = 0.0155
+domain_warp_enabled = true
+domain_warp_type = 2
+metadata/_preview_in_3d_space_ = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_r0du0"]
+noise = SubResource("FastNoiseLite_cm0pq")
+color_ramp = SubResource("Gradient_fos0i")
+in_3d_space = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_r0du0"]
+frequency = 0.0151
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_uu6xs"]
+noise = SubResource("FastNoiseLite_r0du0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rgh2o"]
+diffuse_mode = 3
+albedo_color = Color(1, 0.77254903, 0, 1)
+albedo_texture = SubResource("NoiseTexture2D_r0du0")
+metallic_specular = 0.0
+bent_normal_texture = SubResource("NoiseTexture2D_uu6xs")
+rim_tint = 0.0
+stencil_flags = 2
+stencil_reference = 0
+stencil_color = Color(1, 0.49019608, 0, 1)
+stencil_outline_thickness = 0.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_ly3xq"]
+material = SubResource("StandardMaterial3D_rgh2o")
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rgh2o"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+sky_energy_multiplier = 1.35
+ground_bottom_color = Color(0.04, 0.04, 0.04, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
+ground_energy_multiplier = 3.89
+
+[sub_resource type="Sky" id="Sky_kln2b"]
+sky_material = SubResource("ProceduralSkyMaterial_rgh2o")
+
+[sub_resource type="Environment" id="Environment_kpbrg"]
+background_mode = 2
+sky = SubResource("Sky_kln2b")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r0du0"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_usod4"]
+material = SubResource("StandardMaterial3D_r0du0")
+size = Vector3(0.2, 0.2, -0.01)
+
+[sub_resource type="Curve" id="Curve_uu6xs"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.56962025, -1), 0.0, 0.0, 0, 0, Vector2(1, -1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Node3D" type="Node3D" unique_id=887584688]
+
+[node name="CharacterBody3D" parent="." unique_id=937540552 instance=ExtResource("1_glv2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4740286, 0)
+
+[node name="Node3D" parent="." unique_id=1017502865 instance=ExtResource("2_uu6xs")]
+transform = Transform3D(1, 0, 0, 0, 0.69039047, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=825563453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 44.1761, 0)
+visible = false
+light_energy = 100.0
+light_indirect_energy = 16.0
+light_size = 1.0
+shadow_enabled = true
+shadow_blur = 0.01
+omni_range = 4182.84
+omni_attenuation = 1.446
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1935226361]
+transform = Transform3D(1500, 0, 0, 0, 1500, 0, 0, 0, 1500, 0, 0, 0)
+mesh = SubResource("SphereMesh_p3a75")
+script = ExtResource("3_kln2b")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D2" unique_id=759789047]
+transform = Transform3D(0.093499996, 0, 0, 0, 0.08644066, 0.035640746, 0, -0.035640746, 0.08644066, 0, 0.25451547, 0.43578303)
+mesh = SubResource("SphereMesh_ly3xq")
+
+[node name="AreaLight3D" type="AreaLight3D" parent="MeshInstance3D2/MeshInstance3D" unique_id=416177197]
+transform = Transform3D(0.007130125, 0, 0, 0, -0.00685677, -0.0019553478, 0, 0.0019553478, -0.00685677, 0, 0.007514119, -0.5712495)
+light_color = Color(1, 1, 0, 1)
+light_energy = 20.0
+light_size = 1.0
+area_range = 87.395
+area_size = Vector2(234.1, 234.1)
+
+[node name="WorldEnvironment2" type="WorldEnvironment" parent="." unique_id=1896642434]
+environment = SubResource("Environment_kpbrg")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="WorldEnvironment2" unique_id=2040289080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 843.4499, 769.5195)
+amount = 578
+lifetime = 34.35
+randomness = 0.21
+mesh = SubResource("BoxMesh_usod4")
+emission_shape = 3
+emission_box_extents = Vector3(800.24, 1000, 25.28)
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 0.1
+scale_amount_min = 4.01
+scale_amount_max = 15.0
+hue_variation_curve = SubResource("Curve_uu6xs")
+
+[node name="CPUParticles3D2" type="CPUParticles3D" parent="WorldEnvironment2" unique_id=1174938942]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -776.94824, 843.4499, -55.156006)
+amount = 578
+lifetime = 34.35
+randomness = 0.21
+mesh = SubResource("BoxMesh_usod4")
+emission_shape = 3
+emission_box_extents = Vector3(800, 1000, 25.28)
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 0.1
+scale_amount_min = 4.01
+scale_amount_max = 15.0
+hue_variation_curve = SubResource("Curve_uu6xs")
+
+[node name="CPUParticles3D5" type="CPUParticles3D" parent="WorldEnvironment2" unique_id=581686600]
+transform = Transform3D(1.9106855e-15, 1, 4.371139e-08, 4.371139e-08, -4.371139e-08, 1, 1, 0, -4.371139e-08, 119.52429, 1227.7903, -55.156006)
+amount = 578
+lifetime = 34.35
+randomness = 0.21
+mesh = SubResource("BoxMesh_usod4")
+emission_shape = 3
+emission_box_extents = Vector3(758.24, 700, 25.28)
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 0.1
+scale_amount_min = 4.01
+scale_amount_max = 15.0
+hue_variation_curve = SubResource("Curve_uu6xs")
+
+[node name="CPUParticles3D3" type="CPUParticles3D" parent="WorldEnvironment2" unique_id=1203354209]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -102.14923, 843.4499, -686.3085)
+amount = 578
+lifetime = 34.35
+randomness = 0.21
+mesh = SubResource("BoxMesh_usod4")
+emission_shape = 3
+emission_box_extents = Vector3(658.24, 1000, 25.28)
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 0.1
+scale_amount_min = 4.01
+scale_amount_max = 15.0
+hue_variation_curve = SubResource("Curve_uu6xs")
+
+[node name="CPUParticles3D4" type="CPUParticles3D" parent="WorldEnvironment2" unique_id=2081665454]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 674.79895, 843.4499, -269.27042)
+amount = 578
+lifetime = 34.35
+randomness = 0.21
+mesh = SubResource("BoxMesh_usod4")
+emission_shape = 3
+emission_box_extents = Vector3(800, 1000, 25.28)
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 0.1
+scale_amount_min = 4.01
+scale_amount_max = 15.0
+hue_variation_curve = SubResource("Curve_uu6xs")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=933867421]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 44.1761, 0)
+spot_range = 4096.0
+spot_attenuation = -0.06
+spot_angle = 65.91
+
+[node name="Dummy" parent="." unique_id=1343141228 instance=ExtResource("4_rgh2o")]
+transform = Transform3D(1.29, 0, 0, 0, 1.29, 0, 0, 0, 1.29, 0, 3.7006407, 5.0103908)

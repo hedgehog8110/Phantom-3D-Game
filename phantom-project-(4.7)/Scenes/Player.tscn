@@ -1,0 +1,264 @@
+[gd_scene format=3 uid="uid://bo77cvo8cpn0l"]
+
+[ext_resource type="Script" uid="uid://bpa5e256xrwuh" path="res://Scripts/Player_movement.gd" id="1_kyqiw"]
+[ext_resource type="Script" uid="uid://epunrxwb0ooq" path="res://Scenes/camera_3d.gd" id="2_gntrk"]
+[ext_resource type="PackedScene" uid="uid://btvtmceqy0sud" path="res://Scenes/Sword.tscn" id="2_kyqiw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kpbrg"]
+height = 4.5283203
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kyqiw"]
+albedo_color = Color(0, 0.2666664, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ly3xq"]
+material = SubResource("StandardMaterial3D_kyqiw")
+
+[sub_resource type="Animation" id="Animation_rpqav"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Hand 1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.001),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.525, -0.658, -1.246)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Camera3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.0003748536, -0.011646986, 0.6816318)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head/Sword:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.001),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.48364168, -0.6391573, -2.0516787)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Head/Sword:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.001),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.86606455, 2.8481114e-07, -3.7929956e-07)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Head/Hand 2:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Head/Hand 2:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.6645372, -0.20995474, 0.47960776)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Head/Hand 2:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dewec"]
+resource_name = "Stash sword"
+length = 1.5666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Sword:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.56),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector3(0.48364168, -0.6391573, -2.0516787), Vector3(0.484, 0.641, 1.894)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Sword:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.56),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector3(-0.86606455, 2.8481114e-07, -3.7929956e-07), Vector3(0.04972328, 1.8473737e-07, -1.5315267e-07)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head/Hand 2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.78),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Head/Hand 2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.1333333, 1.5666667),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector3(0.484, -0.124, 0.299), Vector3(0.525, -0.658, -1.246)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Head/Hand 2:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.1333333, 1.5666667),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector3(0.04972328, 1.8473737e-07, -1.5315267e-07), Vector3(-0.86606455, 2.8481114e-07, -3.7929956e-07)]
+}
+
+[sub_resource type="Animation" id="Animation_kyqiw"]
+resource_name = "Sword attack"
+length = 2.4666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Sword:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5266667, 0.73333335, 1.34, 1.5033333, 1.74, 2.4333334),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector3(0.48364168, -0.6391573, -2.0516787), Vector3(1.199, 0.397, -1.493), Vector3(-0.472, -1.554, -3.514), Vector3(-0.472, -1.554, -3.514), Vector3(1.458, -1.554, -3.189), Vector3(1.458, -1.554, -3.189), Vector3(0.48364168, -0.6391573, -2.0516787)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Sword:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.53333336, 0.9, 1.36, 1.4966667, 1.7333333, 2.4333334),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector3(-0.86606455, 2.8481114e-07, -3.7929956e-07), Vector3(1.0367255, 2.2130775, 0.50963616), Vector3(-1.9250982, -1.1222467, 1.9216075), Vector3(-1.9250982, -1.1222467, 1.9216075), Vector3(-1.881465, -2.7104964, 1.9041542), Vector3(-1.881465, -2.7104964, 1.9041542), Vector3(-0.86606455, 2.8481114e-07, -3.7929956e-07)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head/Hand 2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_gntrk"]
+resource_name = "Walk_camera"
+length = 0.93333334
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.41, 0.87),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector3(0, 0.183, 0.682), Vector3(0, 0.073, 0.682), Vector3(0, 0.183, 0.682)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gntrk"]
+_data = {
+&"RESET": SubResource("Animation_rpqav"),
+&"Stash sword": SubResource("Animation_dewec"),
+&"Sword attack": SubResource("Animation_kyqiw"),
+&"Walk_camera": SubResource("Animation_gntrk")
+}
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=937540552]
+collision_layer = 3
+script = ExtResource("1_kyqiw")
+sensitivity = 0.285
+max_angle = 89
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=678618364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5253115, 0.6806729)
+shape = SubResource("CapsuleShape3D_kpbrg")
+
+[node name="Head" type="Node3D" parent="." unique_id=671708347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.227806, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1394525330]
+transform = Transform3D(1, -3.0832557e-06, 0.00036685445, -5.1394e-05, 0.98892665, 0.14840521, -0.00036324974, -0.14840521, 0.9889266, -0.0003748536, -0.011646986, 0.6816318)
+fov = 37.849285
+script = ExtResource("2_gntrk")
+
+[node name="Hand 1" type="MeshInstance3D" parent="Head" unique_id=7942298]
+transform = Transform3D(0.255, 0, 0, 0, 0.255, 0, 0, 0, 0.255, -0.525, -0.658, -1.246)
+mesh = SubResource("SphereMesh_ly3xq")
+
+[node name="Hand 2" type="MeshInstance3D" parent="Head" unique_id=322335227]
+transform = Transform3D(0.255, 0, 0, 0, 0.255, 0, 0, 0, 0.255, 0.6645372, -0.20995474, 0.47960776)
+visible = false
+mesh = SubResource("SphereMesh_ly3xq")
+
+[node name="Sword" parent="Head" unique_id=1054380355 instance=ExtResource("2_kyqiw")]
+transform = Transform3D(0.9999999, 1.6233469e-07, 1.8450939e-07, -2.4572142e-07, 0.64782983, 0.7617867, 4.13371e-09, -0.7617857, 0.64783067, 0.48364168, -0.6391573, -2.0516787)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=406385894]
+libraries/ = SubResource("AnimationLibrary_gntrk")
+speed_scale = 1.445

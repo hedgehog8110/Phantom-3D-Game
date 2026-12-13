@@ -3,7 +3,8 @@
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ly3xq"]
 
 [sub_resource type="Gradient" id="Gradient_au6g3"]
-colors = PackedColorArray(0, 0, 0, 1, 1, 0, 0, 1)
+offsets = PackedFloat32Array(0, 0.018518519, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.35555556, 0, 0, 1, 1, 0, 0, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_aa50f"]
 frequency = 0.0179

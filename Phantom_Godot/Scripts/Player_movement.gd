@@ -28,8 +28,8 @@ func ready() -> void:
 	
 
 func _physics_process(delta: float) -> void:
-	Global.player_vel_x = velocity.x
-	Global.player_vel_z = velocity.z
+#	Global.player_vel_x = velocity.x
+	#Global.player_vel_z = velocity.z
 	
 	# Add the gravity.
 	if not is_on_floor():
@@ -54,13 +54,18 @@ func _physics_process(delta: float) -> void:
 			#player_anims.play("Walk_camera")
 			camera_pos = sin(delta)
 
-	if Input.is_action_just_pressed("left_click") && Input.mouse_mode == Input.MOUSE_MODE_CAPTURED && sword_cooldown > 230:
+	if Input.is_action_just_pressed("left_click") && Input.mouse_mode == Input.MOUSE_MODE_CAPTURED && sword_cooldown > 230 && not sword_stashed:
 		player_anims.stop()
 		player_anims.play("Sword attack")
 		sword_use_time = 0
 		sword_stashed = false
 		sword_cooldown = 0
-		
+	if Input.is_action_just_pressed("left_click") && Input.mouse_mode == Input.MOUSE_MODE_CAPTURED && sword_cooldown > 230 && sword_stashed:
+		player_anims.stop()
+		player_anims.play("Sword grab")
+		sword_use_time = 0
+		sword_stashed = false
+		sword_cooldown = -50
 	if sword_buffer == false && Input.is_action_just_pressed("left_click") && Input.mouse_mode == Input.MOUSE_MODE_CAPTURED && sword_cooldown < 230 && sword_cooldown > 140:
 		sword_buffer = true
 		
@@ -72,7 +77,7 @@ func _physics_process(delta: float) -> void:
 		sword_cooldown = 0
 		sword_buffer = false
 	
-	if sword_use_time > 300 && not sword_stashed:
+	if sword_use_time > 1000 && not sword_stashed:
 		player_anims.play("Stash sword")
 		sword_stashed = true
 	
@@ -104,7 +109,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	#USE DELTA!!!!!
+	Global.player_x = position.x
+	Global.player_z = position.z
 	sword_use_time += delta * 145
 	sword_cooldown += delta * 145
 	#if walking == true:
@@ -115,7 +121,7 @@ func _process(delta: float) -> void:
 		#hand2_anims.play("RESET")
 		
 	if Input.is_action_pressed("Sprint"):
-		speed = 20
+		speed = 25
 	else:
 		speed = 10
 	if Input.is_action_just_pressed("esc"):
