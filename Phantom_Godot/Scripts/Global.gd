@@ -1,9 +1,11 @@
 extends Node
 
 var is_colliding
-var player_x : float
-var player_z : float
+var player_x
+var player_z
 var direction
+var sword_swinging = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.

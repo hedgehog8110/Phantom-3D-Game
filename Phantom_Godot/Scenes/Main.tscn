@@ -119,69 +119,17 @@ area_size = Vector2(234.1, 234.1)
 environment = SubResource("Environment_kpbrg")
 
 [node name="CPUParticles3D" type="CPUParticles3D" parent="WorldEnvironment2" unique_id=2040289080]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 843.4499, 769.5195)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 512.8498, 6.33844)
 amount = 578
 lifetime = 34.35
 randomness = 0.21
 mesh = SubResource("BoxMesh_usod4")
-emission_shape = 3
-emission_box_extents = Vector3(800.24, 1000, 25.28)
-gravity = Vector3(0, 0, 0)
-initial_velocity_max = 0.1
-scale_amount_min = 4.01
-scale_amount_max = 15.0
-hue_variation_curve = SubResource("Curve_uu6xs")
-
-[node name="CPUParticles3D2" type="CPUParticles3D" parent="WorldEnvironment2" unique_id=1174938942]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -776.94824, 843.4499, -55.156006)
-amount = 578
-lifetime = 34.35
-randomness = 0.21
-mesh = SubResource("BoxMesh_usod4")
-emission_shape = 3
-emission_box_extents = Vector3(800, 1000, 25.28)
-gravity = Vector3(0, 0, 0)
-initial_velocity_max = 0.1
-scale_amount_min = 4.01
-scale_amount_max = 15.0
-hue_variation_curve = SubResource("Curve_uu6xs")
-
-[node name="CPUParticles3D5" type="CPUParticles3D" parent="WorldEnvironment2" unique_id=581686600]
-transform = Transform3D(1.9106855e-15, 1, 4.371139e-08, 4.371139e-08, -4.371139e-08, 1, 1, 0, -4.371139e-08, 119.52429, 1227.7903, -55.156006)
-amount = 578
-lifetime = 34.35
-randomness = 0.21
-mesh = SubResource("BoxMesh_usod4")
-emission_shape = 3
-emission_box_extents = Vector3(758.24, 700, 25.28)
-gravity = Vector3(0, 0, 0)
-initial_velocity_max = 0.1
-scale_amount_min = 4.01
-scale_amount_max = 15.0
-hue_variation_curve = SubResource("Curve_uu6xs")
-
-[node name="CPUParticles3D3" type="CPUParticles3D" parent="WorldEnvironment2" unique_id=1203354209]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -102.14923, 843.4499, -686.3085)
-amount = 578
-lifetime = 34.35
-randomness = 0.21
-mesh = SubResource("BoxMesh_usod4")
-emission_shape = 3
-emission_box_extents = Vector3(658.24, 1000, 25.28)
-gravity = Vector3(0, 0, 0)
-initial_velocity_max = 0.1
-scale_amount_min = 4.01
-scale_amount_max = 15.0
-hue_variation_curve = SubResource("Curve_uu6xs")
-
-[node name="CPUParticles3D4" type="CPUParticles3D" parent="WorldEnvironment2" unique_id=2081665454]
-transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 674.79895, 843.4499, -269.27042)
-amount = 578
-lifetime = 34.35
-randomness = 0.21
-mesh = SubResource("BoxMesh_usod4")
-emission_shape = 3
-emission_box_extents = Vector3(800, 1000, 25.28)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1559.35
+emission_ring_radius = 1000.0
+emission_ring_inner_radius = 600.0
+emission_ring_cone_angle = 40.72
 gravity = Vector3(0, 0, 0)
 initial_velocity_max = 0.1
 scale_amount_min = 4.01
@@ -196,4 +144,4 @@ spot_attenuation = -0.06
 spot_angle = 65.91
 
 [node name="Dummy" parent="." unique_id=1343141228 instance=ExtResource("4_rgh2o")]
-transform = Transform3D(1.29, 0, 0, 0, 1.29, 0, 0, 0, 1.29, 0, 3.7006407, 5.0103908)
+transform = Transform3D(1.29, 0, 0, 0, 1.29, 0, 0, 0, 1.29, 0, 2.947126, 5.0103908)

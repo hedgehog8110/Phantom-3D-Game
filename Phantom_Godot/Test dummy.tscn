@@ -34,7 +34,8 @@ height = 2.090332
 height = 0.37213135
 radius = 0.75634766
 
-[node name="Dummy" type="Node3D" unique_id=1343141228]
+[node name="Dummy" type="CharacterBody3D" unique_id=1501007425]
+axis_lock_angular_z = true
 script = ExtResource("1_ystfy")
 
 [node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=992057163]
@@ -59,17 +60,21 @@ shape = SubResource("CylinderShape3D_4xl7o")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40872812, 0)
 shape = SubResource("CylinderShape3D_ly3xq")
 
-[node name="Area3D" type="Area3D" parent="." unique_id=1775702226]
+[node name="Area3D" type="Area3D" parent="RigidBody3D" unique_id=1775702226]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1734206487]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D/Area3D" unique_id=1734206487]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5008483, 0)
 shape = SubResource("CylinderShape3D_4xl7o")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=688162809]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40872812, 0)
-shape = SubResource("CylinderShape3D_ly3xq")
+[node name="CSGSphere3D" type="CSGSphere3D" parent="RigidBody3D" unique_id=1497885407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3396548, 0.65806675, -0.459208)
+radius = 0.13684061
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="RigidBody3D" unique_id=689920722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.658, -0.459)
+radius = 0.13684061
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1512506479]
 avoidance_enabled = true
 
-[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="RigidBody3D/Area3D" to="." method="_on_area_3d_body_entered"]

@@ -19,8 +19,7 @@ func _process(delta: float) -> void:
 		strength_y = 0.04
 		strength_x = 0.03
 		speed_y = 10
-			
-			
+	
 			#position.y = sin(time * speed_y) * (strength_y + 0.02)
 			#position.x = sin(time * speed_x) * (strength_x + 0.005)
 			#time += delta

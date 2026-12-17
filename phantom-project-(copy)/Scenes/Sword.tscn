@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://btvtmceqy0sud"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_usod4"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_o87it"]
+frequency = 0.011
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ga30w"]
+noise = SubResource("FastNoiseLite_o87it")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p3a75"]
+render_priority = -128
+albedo_color = Color(0, 10.933188, 15.299359, 1)
+metallic = 1.0
+metallic_specular = 1.0
+emission_enabled = true
+emission_energy_multiplier = 26.9
+emission_operator = 1
+clearcoat_roughness = 0.94
+clearcoat_texture = SubResource("NoiseTexture2D_ga30w")
+stencil_flags = 2
+stencil_outline_thickness = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_o87it"]
+material = SubResource("StandardMaterial3D_p3a75")
+radial_segments = 4
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_024fo"]
+data = PackedVector3Array(0, 1, 0.5, 0.5, 1, 0, 0, 0.59999996, 0.5, 0.5, 1, 0, 0.5, 0.59999996, 0, 0, 0.59999996, 0.5, 0.5, 1, 0, 0, 1, -0.5, 0.5, 0.59999996, 0, 0, 1, -0.5, 0, 0.59999996, -0.5, 0.5, 0.59999996, 0, 0, 1, -0.5, -0.5, 1, 0, 0, 0.59999996, -0.5, -0.5, 1, 0, -0.5, 0.59999996, 0, 0, 0.59999996, -0.5, -0.5, 1, 0, 0, 1, 0.5, -0.5, 0.59999996, 0, 0, 1, 0.5, 0, 0.59999996, 0.5, -0.5, 0.59999996, 0, 0, 0.59999996, 0.5, 0.5, 0.59999996, 0, 0, 0.19999999, 0.5, 0.5, 0.59999996, 0, 0.5, 0.19999999, 0, 0, 0.19999999, 0.5, 0.5, 0.59999996, 0, 0, 0.59999996, -0.5, 0.5, 0.19999999, 0, 0, 0.59999996, -0.5, 0, 0.19999999, -0.5, 0.5, 0.19999999, 0, 0, 0.59999996, -0.5, -0.5, 0.59999996, 0, 0, 0.19999999, -0.5, -0.5, 0.59999996, 0, -0.5, 0.19999999, 0, 0, 0.19999999, -0.5, -0.5, 0.59999996, 0, 0, 0.59999996, 0.5, -0.5, 0.19999999, 0, 0, 0.59999996, 0.5, 0, 0.19999999, 0.5, -0.5, 0.19999999, 0, 0, 0.19999999, 0.5, 0.5, 0.19999999, 0, 0, -0.19999999, 0.5, 0.5, 0.19999999, 0, 0.5, -0.19999999, 0, 0, -0.19999999, 0.5, 0.5, 0.19999999, 0, 0, 0.19999999, -0.5, 0.5, -0.19999999, 0, 0, 0.19999999, -0.5, 0, -0.19999999, -0.5, 0.5, -0.19999999, 0, 0, 0.19999999, -0.5, -0.5, 0.19999999, 0, 0, -0.19999999, -0.5, -0.5, 0.19999999, 0, -0.5, -0.19999999, 0, 0, -0.19999999, -0.5, -0.5, 0.19999999, 0, 0, 0.19999999, 0.5, -0.5, -0.19999999, 0, 0, 0.19999999, 0.5, 0, -0.19999999, 0.5, -0.5, -0.19999999, 0, 0, -0.19999999, 0.5, 0.5, -0.19999999, 0, 0, -0.59999996, 0.5, 0.5, -0.19999999, 0, 0.5, -0.59999996, 0, 0, -0.59999996, 0.5, 0.5, -0.19999999, 0, 0, -0.19999999, -0.5, 0.5, -0.59999996, 0, 0, -0.19999999, -0.5, 0, -0.59999996, -0.5, 0.5, -0.59999996, 0, 0, -0.19999999, -0.5, -0.5, -0.19999999, 0, 0, -0.59999996, -0.5, -0.5, -0.19999999, 0, -0.5, -0.59999996, 0, 0, -0.59999996, -0.5, -0.5, -0.19999999, 0, 0, -0.19999999, 0.5, -0.5, -0.59999996, 0, 0, -0.19999999, 0.5, 0, -0.59999996, 0.5, -0.5, -0.59999996, 0, 0, -0.59999996, 0.5, 0.5, -0.59999996, 0, 0, -1, 0.5, 0.5, -0.59999996, 0, 0.5, -1, 0, 0, -1, 0.5, 0.5, -0.59999996, 0, 0, -0.59999996, -0.5, 0.5, -1, 0, 0, -0.59999996, -0.5, 0, -1, -0.5, 0.5, -1, 0, 0, -0.59999996, -0.5, -0.5, -0.59999996, 0, 0, -1, -0.5, -0.5, -0.59999996, 0, -0.5, -1, 0, 0, -1, -0.5, -0.5, -0.59999996, 0, 0, -0.59999996, 0.5, -0.5, -1, 0, 0, -0.59999996, 0.5, 0, -1, 0.5, -0.5, -1, 0, 0, 1, 0, 0.5, 1, 0, 0, 1, 0.5, 0, 1, 0, 0, 1, -0.5, 0.5, 1, 0, 0, 1, 0, -0.5, 1, 0, 0, 1, -0.5, 0, 1, 0, 0, 1, 0.5, -0.5, 1, 0, 0, -1, 0, 0, -1, 0.5, 0.5, -1, 0, 0, -1, 0, 0.5, -1, 0, 0, -1, -0.5, 0, -1, 0, 0, -1, -0.5, -0.5, -1, 0, 0, -1, 0, -0.5, -1, 0, 0, -1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kpbrg"]
+albedo_color = Color(0.5316667, 0.55, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p3a75"]
+material = SubResource("StandardMaterial3D_kpbrg")
+top_radius = 1.0258789
+bottom_radius = 1.0258789
+height = 6.0804443
+
+[sub_resource type="Animation" id="Animation_snjwx"]
+resource_name = "Slash"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_reexh"]
+_data = {
+&"Slash": SubResource("Animation_snjwx")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_024fo"]
+albedo_color = Color(0, 0.2666664, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_suca6"]
+material = SubResource("StandardMaterial3D_024fo")
+
+[node name="Sword" type="StaticBody3D" unique_id=1772484423 groups=["sword"]]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1005602376]
+transform = Transform3D(-1.7108244e-08, 0.42953894, 0, 0.10129951, 4.8595257e-09, -0.13574627, 0.37805492, 1.8135989e-08, 0.036373094, 0.12847322, -0.5580371, 0.5747808)
+mesh = SubResource("BoxMesh_usod4")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=803684295]
+transform = Transform3D(-2.6663927e-09, 0.146, -4.1411116e-14, -0.015787965, -1.6517481e-09, -4.6403074, -0.05892149, -6.1644023e-09, 1.2433668, 0.14064014, 1.7009944, -0.03052473)
+mesh = SubResource("CylinderMesh_o87it")
+metadata/_edit_group_ = true
+
+[node name="Sword" type="CollisionShape3D" parent="." unique_id=402474807]
+transform = Transform3D(-5.682475e-10, 0.03, -1.1134639e-14, -0.003364648, -3.3940023e-10, -0.9659258, -0.012557036, -1.2666574e-09, 0.25881907, 0.14064014, 1.7009944, -0.03052473)
+shape = SubResource("ConcavePolygonShape3D_024fo")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=367763457]
+transform = Transform3D(0, -4.37114e-09, -0.10000001, -0.025882311, -0.096594095, 3.2626934e-09, -0.096594095, 0.025882311, 1.0541217e-09, 0.14064014, -0.8866639, 0.66283655)
+mesh = SubResource("CylinderMesh_p3a75")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=287470096]
+libraries/ = SubResource("AnimationLibrary_reexh")
+
+[node name="Hand 2" type="MeshInstance3D" parent="." unique_id=479032748]
+transform = Transform3D(0.12152631, -0.1500739, -0.16653581, 0.17676479, -0.052360144, 0.1761753, -0.13787888, -0.19940248, 0.07907711, 0.13528943, -0.81320864, 0.7832093)
+mesh = SubResource("SphereMesh_suca6")

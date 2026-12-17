@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://btvtmceqy0sud"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ly3xq"]
-size = Vector3(0.782959, 4.9151917, 0.375)
+size = Vector3(0.782959, 4.503006, 0.375)
 
 [sub_resource type="BoxMesh" id="BoxMesh_usod4"]
 
@@ -51,7 +51,7 @@ albedo_color = Color(0, 0.2666664, 1, 1)
 [sub_resource type="SphereMesh" id="SphereMesh_suca6"]
 material = SubResource("StandardMaterial3D_024fo")
 
-[node name="Sword" type="Node3D" unique_id=1054380355 groups=["sword"]]
+[node name="Sword" type="StaticBody3D" unique_id=697623574 groups=["sword"]]
 transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1672282767]
@@ -76,12 +76,11 @@ mesh = SubResource("CylinderMesh_p3a75")
 libraries/ = SubResource("AnimationLibrary_reexh")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=341897059 groups=["sword"]]
-transform = Transform3D(1, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, 0, 0.19229272, -0.05152468)
 collision_layer = 2
 collision_mask = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=77398629 groups=["sword"]]
-transform = Transform3D(1, 0, 0, 0, 0.9659267, 0.25881922, 0, -0.25881922, 0.9659267, 0.1429913, 1.4315146, 0.02664569)
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=1891731757]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, -7.1054274e-15, 0, 7.1054274e-15, 0.9999999, 0, 0.5817565, -2.9802322e-08)
 shape = SubResource("BoxShape3D_ly3xq")
 
 [node name="Hand 2" type="MeshInstance3D" parent="." unique_id=479032748]
